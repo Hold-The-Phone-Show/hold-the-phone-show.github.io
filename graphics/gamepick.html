@@ -51,6 +51,8 @@ function grad(parent, c, d, psAngle, scale, offX, offY, mask) {
     background: `linear-gradient(${a}deg, ${st.join(',')})` });
 }
 
+// optional: teams[X].logo_scale shows a logo smaller, centred in the bar (college marks that don't read when cropped)
+function fitLogo(e, key, cx) { const k = TEAMS[key].logo_scale; if (k) Object.assign(e.style, { left: cx - 134 * k - 315 + 'px', top: 1009.5 - 111.5 * k - 954 + 'px', width: 268 * k + 'px', height: 223 * k + 'px' }); }
 let E = {};
 function build() {
   const aw = TEAMS[CFG.away], hm = TEAMS[CFG.home], pick = CFG.pick || null;
@@ -77,10 +79,10 @@ function build() {
   grad(bar, hm.color, hm.dark, 101.8324, 16.9455, 15.4765, 44.1806, 'mask_home');
   const hs = txt(CFG.home_line, 1531.8, 1044.36, 62.5 * K * .965, 'TB', bar, 'r');
   const hc = el('div', 'clip', bar), hl = img(`logos/${CFG.home}.png`, hc, '');
-  Object.assign(hl.style, { left: 1206 - 134 - 315 + 'px', top: 1017.5 - 111.5 - 954 + 'px', width: '268px', height: '223px' });
+  Object.assign(hl.style, { left: 1206 - 134 - 315 + 'px', top: 1017.5 - 111.5 - 954 + 'px', width: '268px', height: '223px' }); fitLogo(hl, CFG.home, 1206);
   const gh = el('div', 'full grey', bar, { opacity: 0 });   // the PSD's HOME GREY OUT (shown when the pick is away)
   const ac = el('div', 'clip', bar), al = img(`logos/${CFG.away}.png`, ac, '');
-  Object.assign(al.style, { left: 721.5 - 134 - 315 + 'px', top: 1004.5 - 111.5 - 954 + 'px', width: '268px', height: '223px' });
+  Object.assign(al.style, { left: 721.5 - 134 - 315 + 'px', top: 1004.5 - 111.5 - 954 + 'px', width: '268px', height: '223px' }); fitLogo(al, CFG.away, 721.5);
   grad(bar, aw.color, aw.dark, 80.7232, 15.1090, -10.0601, 44.1569, 'mask_away');
   const ga = el('div', 'full grey', bar, { opacity: 0 });   // AWAY GREY OUT (pick is home)
   const as = txt(CFG.away_line, 392.8, 1045.36, 62.5 * K * .965, 'TB', bar, 'l');
